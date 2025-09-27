@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+
+
+body {
+  @apply bg-slate-900 text-gray-200 antialiased;
+  font-family: 'Inter', sans-serif; /* एक चांगला आणि मॉडर्न फॉन्ट */
+}
+
+/* --- हायलाईट इफेक्टसाठी कस्टम क्लास --- */
+.highlight {
+  @apply ring-4 ring-cyan-500/50 rounded-lg;
+  transition: ring 0.5s ease-out;
+}
+
+/* --- फ्लोटिंग ॲनिमेशनसाठी की-फ्रेम्स --- */
+@layer utilities {
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+}
+
+
+
+@keyframes animated-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-progress {
+  background-size: 200% 200%;
+  animation: animated-gradient 3s ease infinite;
+}
+
+
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 transparent; /* thumb-color track-color */
+}
+
+/* For Webkit Browsers like Chrome, Safari, Edge */
+*::-webkit-scrollbar {
+  width: 10px; /* स्क्रोलबारची रुंदी */
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent; /* स्क्रोलबारचा मागचा भाग अदृश्य राहील */
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #475569; /* हा एक गडद, सूक्ष्म रंग आहे (slate-600) */
+  border-radius: 20px; /* स्क्रोलबारला गोलाकार बनवते */
+  border: 3px solid transparent; /* यामुळे स्क्रोलबारच्या बाजूला पॅडिंग तयार होते */
+  background-clip: content-box; /* यामुळे बॉर्डर पॅडिंगसारखे काम करते */
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #06b6d4; /* होव्हर केल्यावर आकर्षक सियान रंग दिसेल (cyan-500) */
+}
+
+
+.bg-grid-pattern {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
